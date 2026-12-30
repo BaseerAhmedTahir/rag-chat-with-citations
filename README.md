@@ -2,9 +2,7 @@
 
 [![CI](https://github.com/BaseerAhmedTahir/rag-chat-with-citations/actions/workflows/ci.yml/badge.svg)](https://github.com/BaseerAhmedTahir/rag-chat-with-citations/actions/workflows/ci.yml)
 
-Chat with your documents and get answers where **every claim cites its exact source**
-(file + page number), backed by a **measurable evaluation harness** (recall@k, MRR,
-Ragas faithfulness) that proves retrieval quality instead of assuming it.
+Ask questions about your documents and follow file and page citations back to the retrieved passages. The evaluation suite measures retrieval quality with recall@k and mean reciprocal rank (MRR), then uses Ragas to assess how well answers follow the retrieved text.
 
 ## Why this project is different
 
@@ -41,8 +39,7 @@ against (details in `backend/app/`):
 
 Every chunk carries `source_file` + `page_number` + `chunk_index` from
 ingestion onward — the metadata contract that makes citations verifiable.
-The API resolves each `[n]` marker back to the exact passage shown to the
-model, so a citation can never point at model memory.
+The API maps valid `[n]` markers to passages shown to the model. Readers can open each passage to check whether it supports the claim.
 
 <!-- Live demo GIF/screenshot added after deploy. -->
 <!-- LIVE_LINK -->
@@ -74,8 +71,7 @@ walks through the methodology.
 | hybrid + reranker | **0.885** | **0.929** | 1.000 | **0.914** |
 
 recall@1 improved **+7.7 points**, MRR **+4.6 points**, and context precision
-**+4.8 points**, while faithfulness held at 1.00 (every answer statement
-entailed by its retrieved context). Every judged mean is backed by per-sample
+**+4.8 points**, while LLM-judged faithfulness held at 1.00 on these 26 examples. Results may differ on other documents. Every judged mean is backed by per-sample
 scores at full 26/26 coverage — partially-scored runs are discarded, not
 reported.
 
